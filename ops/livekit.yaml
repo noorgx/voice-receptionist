@@ -1,0 +1,13 @@
+# Local LiveKit server. Media ports moved below 50000: Windows reserves 50000-50059 on this host.
+port: 7880
+bind_addresses: ["0.0.0.0"]
+rtc:
+  tcp_port: 7881
+  port_range_start: 40000
+  port_range_end: 40100
+  use_external_ip: false
+  node_ip: 127.0.0.1
+keys:
+  devkey: secret-for-local-dev-only-0123456789
+logging:
+  level: info

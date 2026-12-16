@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.env
+node_modules/
+dist/
+.terraform/
+*.tfstate*
+.pytest_cache/
+artifacts/*.log
+.playwright-mcp/

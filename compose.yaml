@@ -1,0 +1,50 @@
+name: voice-receptionist
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: voice, POSTGRES_PASSWORD: voice, POSTGRES_DB: voice }
+    ports: ["54510:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "voice"], interval: 2s, retries: 30 }
+
+  livekit:
+    image: livekit/livekit-server:v1.9
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes: ["./ops/livekit.yaml:/etc/livekit.yaml:ro"]
+    ports: ["7880:7880", "7881:7881", "40000-40100:40000-40100/udp"]
+
+  # Speech to text (faster-whisper) and text to speech (Kokoro), OpenAI-compatible API.
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:latest-cuda
+    ports: ["8060:8000"]
+    environment: { WHISPER__TTL: "-1", STT_MODEL_TTL: "-1", TTS_MODEL_TTL: "-1" }
+    volumes: ["hf:/home/ubuntu/.cache/huggingface/hub"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11440:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  # CalDAV calendar for appointments (Google Calendar or any CalDAV server in production).
+  calendar:
+    image: tomsquest/docker-radicale:3.5.4.0
+    ports: ["5232:5232"]
+    volumes: ["./ops/radicale/config:/config/config:ro", "./ops/radicale/users:/config/users:ro", "caldata:/data"]
+
+volumes:
+  pgdata:
+  hf:
+  caldata:
+  # The qwen3.5 model already pulled on this machine (no second download).
+  ollama:
+    name: ${OLLAMA_VOLUME:-support-rag_ollama}
+    external: true
