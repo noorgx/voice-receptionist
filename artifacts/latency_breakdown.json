@@ -1,0 +1,22 @@
+{
+ "vad_end": {
+  "median_ms": 388,
+  "n": 20
+ },
+ "stt_and_turn": {
+  "median_ms": 561,
+  "n": 20
+ },
+ "llm_and_tts": {
+  "median_ms": 3007,
+  "n": 20
+ },
+ "audio_out": {
+  "median_ms": 108,
+  "n": 20
+ },
+ "heard": {
+  "median_ms": 3904,
+  "n": 20
+ }
+}
