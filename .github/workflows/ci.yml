@@ -1,0 +1,49 @@
+# The LLM and voice tests need a GPU (local model, whisper, Kokoro) and skip themselves here; they run
+# on the self-hosted GPU runner or locally (scripts/call_sim.py).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: ruff, calendar rules, CalDAV against Radicale
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: voice, POSTGRES_PASSWORD: voice, POSTGRES_DB: voice }
+        ports: ["54510:5432"]
+        options: --health-cmd "pg_isready -U voice" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - name: Radicale
+        run: docker run -d -p 5232:5232 -v $PWD/ops/radicale/config:/config/config:ro -v $PWD/ops/radicale/users:/config/users:ro tomsquest/docker-radicale:3.5.4.0
+      - run: uv run pytest -q
+
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: deploy/terraform } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.14.0 }
+      - run: terraform fmt -check -recursive && terraform init -backend=false && terraform validate
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci && npm run build

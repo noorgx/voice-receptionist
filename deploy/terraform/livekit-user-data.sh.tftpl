@@ -1,0 +1,29 @@
+#!/bin/bash
+# Installs LiveKit server, LiveKit SIP, Redis and Caddy with Docker; keys come from Secrets Manager.
+set -euo pipefail
+dnf install -y docker jq
+systemctl enable --now docker
+SECRET=$(aws secretsmanager get-secret-value --region ${region} --secret-id ${secret_arn} --query SecretString --output text)
+KEY=$(echo "$SECRET" | jq -r .LIVEKIT_API_KEY)
+SEC=$(echo "$SECRET" | jq -r .LIVEKIT_API_SECRET)
+mkdir -p /etc/livekit
+cat > /etc/livekit/livekit.yaml <<YAML
+port: 7880
+rtc: { tcp_port: 7881, port_range_start: 50000, port_range_end: 60000, use_external_ip: true }
+redis: { address: 127.0.0.1:6379 }
+keys: { "$KEY": "$SEC" }
+YAML
+cat > /etc/livekit/sip.yaml <<YAML
+api_key: "$KEY"
+api_secret: "$SEC"
+ws_url: ws://127.0.0.1:7880
+redis: { address: 127.0.0.1:6379 }
+sip_port: 5060
+rtp_port: 10000-20000
+use_external_ip: true
+YAML
+docker network create lk || true
+docker run -d --restart unless-stopped --network host --name redis redis:8.2-alpine
+docker run -d --restart unless-stopped --network host --name livekit -v /etc/livekit:/etc/livekit livekit/livekit-server:v1.9 --config /etc/livekit/livekit.yaml
+docker run -d --restart unless-stopped --network host --name sip -v /etc/livekit:/etc/livekit livekit/sip:latest --config /etc/livekit/sip.yaml
+docker run -d --restart unless-stopped --network host --name caddy caddy:2 caddy reverse-proxy --from ${domain} --to 127.0.0.1:7880
