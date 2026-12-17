@@ -1,0 +1,3 @@
+01-calls.png: "Calls with outcome, sentiment and reply time"
+02-call-detail.png: "Transcript, tool calls, guard refusals, per-turn latency"
+03-bookings.png: "Bookings and outbound reminder calls"

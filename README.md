@@ -1,10 +1,6 @@
-# AI voice receptionist: answers calls, books appointments, hands over to a person
+# AI Voice Receptionist: answers calls, books appointments, hands over to a person
 
-Showcase project. Northside Dental is a fictional clinic; callers are simulated.
-
-![Call detail](docs/screenshots/02-call-detail.png)
-
-A phone receptionist on LiveKit Agents. It answers questions from the clinic's facts, books into a CalDAV calendar, confirms appointments by outbound call, and puts callers through to the front desk when they ask. Every call is logged with its transcript, outcome, sentiment and per-turn latency.
+Showcase project. Northside Dental is a fictional clinic; callers are simulated. A phone receptionist on LiveKit Agents. It answers questions from the clinic's facts, books into a CalDAV calendar, confirms appointments by outbound call, and puts callers through to the front desk when they ask. Every call is logged with its transcript, outcome, sentiment and per-turn latency.
 
 - **LiveKit Agents 1.9** on a self-hosted LiveKit server; phone leg through LiveKit SIP and a Twilio Elastic SIP trunk (production)
 - **Runs fully local**: faster-whisper (STT), qwen3.5:4b on Ollama (LLM), Kokoro (TTS), all behind OpenAI-compatible APIs
@@ -14,7 +10,11 @@ A phone receptionist on LiveKit Agents. It answers questions from the clinic's f
 - **Dashboard** (React, shadcn/ui): calls, transcripts, latency bars, bookings, outbound reminder calls
 - **AWS Terraform**: LiveKit on EC2 (UDP media), agents and API on Fargate, RDS, ALB + WAF
 
-## Numbers (local, one RTX 5060 Ti)
+![Call detail: transcript, tool calls, guard refusals, per-turn latency](docs/screenshots/02-call-detail.png)
+
+## Results
+
+Local, one RTX 5060 Ti.
 
 | Check | Result |
 |---|---|
@@ -34,7 +34,7 @@ Where the caller's wait goes (medians, `scripts/latency_breakdown.py`, final run
 
 The LLM's first token takes 118 ms; the time goes to tool turns (two LLM rounds before any audio) and whole-sentence TTS. The cloud providers stream both. Their latency is not measured here because there are no keys yet.
 
-## What the voice runs caught
+## What testing found
 
 Text-mode tests passed from the start; real calls did not:
 
@@ -44,17 +44,32 @@ Text-mode tests passed from the start; real calls did not:
 4. It claimed the clinic was closed on a Tuesday, and the test date fell on Christmas Day. Bank holidays are now in the business rules, and the agent must check before it says "closed".
 5. The dashboard's latency was a sum of three metrics and hid about 1.5 s per tool turn. It now stores the measured time from end of speech to first audio.
 
+## How it works
+
+See the bullets above and the diagrams below. Decisions: `docs/adr/` (pipeline, calendar, measurement and findings).
+
+## Screenshots
+
+<!-- gallery:screenshots:start -->
+3 screenshots from local runs (showcase, not client data).
+
+<table>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/01-calls.png"><img src="docs/screenshots/01-calls.png" alt="Calls with outcome, sentiment and reply time"></a><br><sub>Calls with outcome, sentiment and reply time</sub></td><td width="50%" valign="top"><a href="docs/screenshots/02-call-detail.png"><img src="docs/screenshots/02-call-detail.png" alt="Transcript, tool calls, guard refusals, per-turn latency"></a><br><sub>Transcript, tool calls, guard refusals, per-turn latency</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/screenshots/03-bookings.png"><img src="docs/screenshots/03-bookings.png" alt="Bookings and outbound reminder calls"></a><br><sub>Bookings and outbound reminder calls</sub></td></tr>
+</table>
+<!-- gallery:screenshots:end -->
+
 ## Architecture
 
-| | |
-|---|---|
-| ![Context](docs/diagrams/1-context.png) | ![Containers](docs/diagrams/2-containers.png) |
-| ![Deployment](docs/diagrams/3-deployment-aws.png) | ![Data flow](docs/diagrams/4-data-flow.png) |
-| ![Sequence](docs/diagrams/5-sequence.png) | ![Use cases](docs/diagrams/6-use-cases.png) |
-| ![Modules](docs/diagrams/7-modules.png) | ![ERD](docs/diagrams/8-erd.png) |
-| ![State machines](docs/diagrams/9-state-machines.png) | |
+<!-- gallery:architecture:start -->
+Nine draw.io diagrams; source in `docs/diagrams/architecture.drawio`. Click for full size.
 
-Decisions: `docs/adr/` (pipeline, calendar, measurement and findings).
+<table>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/1-context.png"><img src="docs/diagrams/1-context.png" alt="1. System context"></a><br><sub>1. System context</sub></td><td width="33%" valign="top"><a href="docs/diagrams/2-containers.png"><img src="docs/diagrams/2-containers.png" alt="2. Containers"></a><br><sub>2. Containers</sub></td><td width="33%" valign="top"><a href="docs/diagrams/3-deployment.png"><img src="docs/diagrams/3-deployment.png" alt="3. Deployment (AWS)"></a><br><sub>3. Deployment (AWS)</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/4-data-flow.png"><img src="docs/diagrams/4-data-flow.png" alt="4. Data flow"></a><br><sub>4. Data flow</sub></td><td width="33%" valign="top"><a href="docs/diagrams/5-sequence.png"><img src="docs/diagrams/5-sequence.png" alt="5. Sequence: a booking call"></a><br><sub>5. Sequence: a booking call</sub></td><td width="33%" valign="top"><a href="docs/diagrams/6-use-cases.png"><img src="docs/diagrams/6-use-cases.png" alt="6. Use cases"></a><br><sub>6. Use cases</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="docs/diagrams/7-modules.png"><img src="docs/diagrams/7-modules.png" alt="7. Modules"></a><br><sub>7. Modules</sub></td><td width="33%" valign="top"><a href="docs/diagrams/8-data-model.png"><img src="docs/diagrams/8-data-model.png" alt="8. ERD"></a><br><sub>8. ERD</sub></td><td width="33%" valign="top"><a href="docs/diagrams/9-state-machines.png"><img src="docs/diagrams/9-state-machines.png" alt="9. State machines"></a><br><sub>9. State machines</sub></td></tr>
+</table>
+<!-- gallery:architecture:end -->
 
 ## Run it
 
@@ -72,14 +87,11 @@ cd web && npm ci && npx vite                           # dashboard on :5195
 
 Local test values are in `.env.example`. Tests: `uv run pytest -q`.
 
-## Gallery
+## Cloud version
 
-| | |
-|---|---|
-| ![Calls](docs/screenshots/01-calls.png) Calls with outcome, sentiment and reply time | ![Detail](docs/screenshots/02-call-detail.png) Transcript, tool calls, guard refusals, per-turn latency |
-| ![Bookings](docs/screenshots/03-bookings.png) Bookings and outbound reminder calls | |
+AWS Terraform in `deploy/terraform`: LiveKit on EC2 (UDP media), agents and API on Fargate, RDS, ALB + WAF. `validate` passes.
 
-## Cost (AWS eu-west-2, as sized in Terraform, list prices, before call minutes)
+Cost (AWS eu-west-2, as sized in Terraform, list prices, before call minutes):
 
 | Item | Per month |
 |---|---|
@@ -90,6 +102,14 @@ Local test values are in `.env.example`. Tests: `uv run pytest -q`.
 | **Total** | **about $310** |
 
 Call minutes add the providers' per-minute prices: Twilio for the phone line, plus Deepgram, ElevenLabs and Claude in cloud mode. The local mode needs a GPU host instead.
+
+## Decisions
+
+<!-- gallery:decisions:start -->
+- [0001. LiveKit Agents with a swappable STT, LLM and TTS](docs/adr/0001-livekit-agents-pipeline.md)
+- [0002. Appointments through CalDAV](docs/adr/0002-calendar-behind-caldav.md)
+- [0003. How the receptionist is measured](docs/adr/0003-measuring-a-voice-agent.md)
+<!-- gallery:decisions:end -->
 
 ## Limits
 
