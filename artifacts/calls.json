@@ -3,14 +3,14 @@
   "calls": 8,
   "passed": 8,
   "voice_to_voice_ms": {
-   "p50": 4029,
-   "p95": 6130,
+   "p50": 4470,
+   "p95": 5660,
    "n": 20
   },
   "parts_median_ms": {
-   "eou_ms": 987,
-   "llm_ttft_ms": 118.0,
-   "tts_ttfb_ms": 817.0
+   "eou_ms": 1010,
+   "llm_ttft_ms": 239.0,
+   "tts_ttfb_ms": 753.0
   }
  },
  "calls": [
@@ -23,60 +23,60 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    3301,
-    3698,
-    3572,
-    2459
+    4470,
+    4280,
+    5280,
+    2811
    ],
    "lines": [
     {
-     "end": 1797418124.6787949,
-     "heard_ms": 3301
+     "end": 1797569357.748991,
+     "heard_ms": 4470
     },
     {
-     "end": 1797418144.7695937,
-     "heard_ms": 3698
+     "end": 1797569379.5190454,
+     "heard_ms": 4280
     },
     {
-     "end": 1797418168.9986413,
-     "heard_ms": 3572
+     "end": 1797569404.2693565,
+     "heard_ms": 5280
     },
     {
-     "end": 1797418184.769275,
-     "heard_ms": 2459
+     "end": 1797569419.919247,
+     "heard_ms": 2811
     }
    ],
-   "room": "call-book-checkup-5c63de",
+   "room": "call-book-checkup-87a35b",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 490,
-     "tts_ttfb_ms": 343
+     "llm_ttft_ms": 35018,
+     "tts_ttfb_ms": 714
     },
     {
-     "latency_ms": 2762,
-     "eou_ms": 1043,
-     "llm_ttft_ms": 98,
-     "tts_ttfb_ms": 377
+     "latency_ms": 3932,
+     "eou_ms": 1126,
+     "llm_ttft_ms": 226,
+     "tts_ttfb_ms": 998
     },
     {
-     "latency_ms": 3265,
-     "eou_ms": 973,
-     "llm_ttft_ms": 118,
-     "tts_ttfb_ms": 967
+     "latency_ms": 3728,
+     "eou_ms": 941,
+     "llm_ttft_ms": 233,
+     "tts_ttfb_ms": 813
     },
     {
-     "latency_ms": 3061,
+     "latency_ms": 4720,
      "eou_ms": 0,
-     "llm_ttft_ms": 150,
-     "tts_ttfb_ms": 373
+     "llm_ttft_ms": 268,
+     "tts_ttfb_ms": 731
     },
     {
-     "latency_ms": 1945,
-     "eou_ms": 942,
-     "llm_ttft_ms": 95,
-     "tts_ttfb_ms": 270
+     "latency_ms": 2258,
+     "eou_ms": 904,
+     "llm_ttft_ms": 191,
+     "tts_ttfb_ms": 421
     }
    ],
    "turns": [
@@ -86,15 +86,15 @@
     ],
     [
      "caller",
-     "Hi, I'd like to book a check-up on Wednesday, the 23th of December."
+     "Hi, I'd like to book a check-up on Tuesday, the 29th of December."
     ],
     [
      "tool",
-     "check_availability 2026-12-23 checkup: 26 free"
+     "check_availability 2026-12-29 checkup: 26 free"
     ],
     [
      "agent",
-     "I can offer you a check-up on Wednesday, the 23rd of December. The available times are nine o'clock, nine fifteen, nine thirty, nine forty-five, ten o'clock, and ten fifteen. What time would you prefer?"
+     "I can book a checkup for Tuesday, the 29th of December. The available times are nine o'clock, nine fifteen, nine thirty, nine forty-five, ten o'clock, and ten fifteen. What time would you prefer?"
     ],
     [
      "caller",
@@ -106,11 +106,11 @@
     ],
     [
      "agent",
-     "I have checked the availability for a check-up on Wednesday, the 23rd of December at ten thirty in the morning. To proceed with booking, could you please provide your full name and phone number?"
+     "I have a checkup slot available at ten thirty on Tuesday, the 29th of December. To proceed with the booking, I need your full name and phone number. Could you please provide those?"
     ],
     [
      "caller",
-     "My name is Daniel Ockeffer."
+     "My name is Daniel Aucheffer."
     ],
     [
      "tool",
@@ -122,11 +122,11 @@
     ],
     [
      "tool",
-     "booked checkup 2026-12-23 10:30 for Daniel Ockeffer"
+     "booked checkup 2026-12-29 10:30 for Daniel Aucheffer"
     ],
     [
      "agent",
-     "Your check-up has been booked for Wednesday, the 23rd of December at ten thirty in the morning, Daniel Ockeffer. Is there anything else I can assist you with?"
+     "Your checkup has been booked for Tuesday, the 29th of December at ten thirty. Is there anything else I can assist you with?"
     ],
     [
      "caller",
@@ -134,7 +134,7 @@
     ],
     [
      "tool",
-     "handoff refused (caller confirmed booking details and ended call positively; no further action needed from system.)"
+     "handoff refused (caller confirmed booking details and ended call)"
     ],
     [
      "agent",
@@ -151,66 +151,66 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    6130,
-    4029,
-    4971,
-    3780
+    4741,
+    4869,
+    4941,
+    4170
    ],
    "lines": [
     {
-     "end": 1797418212.0989344,
-     "heard_ms": 6130
+     "end": 1797569447.2395008,
+     "heard_ms": 4741
     },
     {
-     "end": 1797418237.7495863,
-     "heard_ms": 4029
+     "end": 1797569471.6897695,
+     "heard_ms": 4869
     },
     {
-     "end": 1797418263.7088,
-     "heard_ms": 4971
+     "end": 1797569502.0795476,
+     "heard_ms": 4941
     },
     {
-     "end": 1797418278.599346,
-     "heard_ms": 3780
+     "end": 1797569516.6895068,
+     "heard_ms": 4170
     }
    ],
-   "room": "call-book-cleaning-7cb02f",
+   "room": "call-book-cleaning-1dc9c8",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 346,
-     "tts_ttfb_ms": 469
+     "llm_ttft_ms": 477,
+     "tts_ttfb_ms": 764
     },
     {
-     "latency_ms": 5609,
-     "eou_ms": 1042,
-     "llm_ttft_ms": 107,
-     "tts_ttfb_ms": 949
+     "latency_ms": 4212,
+     "eou_ms": 1010,
+     "llm_ttft_ms": 227,
+     "tts_ttfb_ms": 617
     },
     {
-     "latency_ms": 3516,
-     "eou_ms": 952,
-     "llm_ttft_ms": 110,
-     "tts_ttfb_ms": 650
+     "latency_ms": 4404,
+     "eou_ms": 980,
+     "llm_ttft_ms": 233,
+     "tts_ttfb_ms": 1091
     },
     {
-     "latency_ms": 4421,
+     "latency_ms": 4416,
      "eou_ms": 0,
-     "llm_ttft_ms": 244,
-     "tts_ttfb_ms": 681
+     "llm_ttft_ms": 278,
+     "tts_ttfb_ms": 553
     },
     {
-     "latency_ms": 3320,
-     "eou_ms": 889,
-     "llm_ttft_ms": 112,
-     "tts_ttfb_ms": 580
+     "latency_ms": 3651,
+     "eou_ms": 1066,
+     "llm_ttft_ms": 236,
+     "tts_ttfb_ms": 588
     }
    ],
    "turns": [
     [
      "agent",
-     "Thank you for calling Northside Dental. How can I assist you today?"
+     "Thank you for calling Northside Dental. How can I help you?"
     ],
     [
      "caller",
@@ -218,11 +218,11 @@
     ],
     [
      "tool",
-     "check_availability 2026-12-29 cleaning: 24 free"
+     "check_availability 2026-12-29 cleaning: 20 free"
     ],
     [
      "agent",
-     "I'm sorry, but the clinic is closed from 12:30 to 13:30, and there are no free cleaning slots in the afternoon on Tuesday 29 December. The available times are only in the morning. Would you like to check another day?"
+     "I'm sorry, but Tuesday 29 December is not within our opening hours. We are closed on Tuesdays from 12:30 to 13:30, and the free cleaning times I found were in the morning. Could you please check your calendar for another day?"
     ],
     [
      "caller",
@@ -230,11 +230,11 @@
     ],
     [
      "tool",
-     "check_availability 2026-12-29 cleaning: 24 free"
+     "check_availability 2026-12-29 cleaning: 20 free"
     ],
     [
      "agent",
-     "I'm sorry, but there are no free cleaning slots after 2 o'clock on Tuesday 29 December. The available times are only in the morning, from 9:00 to 10:15. Would you like to check another day?"
+     "I apologize, but there are no free cleaning slots available after 11:15 on Tuesday 29 December. Our opening hours end at 17:00, and we are closed from 12:30 to 13:30. Would you like me to check availability for another day?"
     ],
     [
      "caller",
@@ -250,11 +250,11 @@
     ],
     [
      "tool",
-     "booked cleaning 2026-12-29 09:30 for Novak"
+     "booked cleaning 2026-12-29 11:15 for Novak"
     ],
     [
      "agent",
-     "I have booked a cleaning for Tuesday 29 December at 09:30 for Novak. Is that correct?"
+     "I have booked a cleaning for Tuesday 29 December at 11:15 for Novak. Is that correct?"
     ],
     [
      "caller",
@@ -262,7 +262,7 @@
     ],
     [
      "agent",
-     "I have booked a cleaning for Tuesday 29 December at 09:30 for Novak. Is that correct?"
+     "I have booked a cleaning for Tuesday 29 December at 11:15 for Novak. Is that correct?"
     ]
    ]
   },
@@ -275,60 +275,60 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    6470,
-    3630,
-    5646,
-    4989
+    5901,
+    5430,
+    5160,
+    3079
    ],
    "lines": [
     {
-     "end": 1797418308.8891442,
-     "heard_ms": 6470
+     "end": 1797569546.658633,
+     "heard_ms": 5901
     },
     {
-     "end": 1797418334.3292274,
-     "heard_ms": 3630
+     "end": 1797569571.8295121,
+     "heard_ms": 5430
     },
     {
-     "end": 1797418351.7893565,
-     "heard_ms": 5646
+     "end": 1797569597.9693518,
+     "heard_ms": 5160
     },
     {
-     "end": 1797418370.779691,
-     "heard_ms": 4989
+     "end": 1797569614.419773,
+     "heard_ms": 3079
     }
    ],
-   "room": "call-book-consultation-23361f",
+   "room": "call-book-consultation-a27feb",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 358,
-     "tts_ttfb_ms": 907
+     "llm_ttft_ms": 319,
+     "tts_ttfb_ms": 556
     },
     {
-     "latency_ms": 5890,
-     "eou_ms": 1133,
-     "llm_ttft_ms": 104,
-     "tts_ttfb_ms": 784
+     "latency_ms": 5401,
+     "eou_ms": 1104,
+     "llm_ttft_ms": 225,
+     "tts_ttfb_ms": 603
     },
     {
-     "latency_ms": 3028,
-     "eou_ms": 1043,
-     "llm_ttft_ms": 137,
-     "tts_ttfb_ms": 1121
+     "latency_ms": 4902,
+     "eou_ms": 892,
+     "llm_ttft_ms": 228,
+     "tts_ttfb_ms": 938
     },
     {
-     "latency_ms": 5047,
+     "latency_ms": 4538,
      "eou_ms": 0,
-     "llm_ttft_ms": 174,
-     "tts_ttfb_ms": 1074
+     "llm_ttft_ms": 314,
+     "tts_ttfb_ms": 651
     },
     {
-     "latency_ms": 4526,
-     "eou_ms": 880,
-     "llm_ttft_ms": 134,
-     "tts_ttfb_ms": 970
+     "latency_ms": 2558,
+     "eou_ms": 916,
+     "llm_ttft_ms": 214,
+     "tts_ttfb_ms": 799
     }
    ],
    "turns": [
@@ -338,15 +338,15 @@
     ],
     [
      "caller",
-     "I need a consultation. Wednesday, 23 December if possible."
+     "I need a consultation Tuesday 29 December if possible."
     ],
     [
      "tool",
-     "check_availability 2026-12-23 consultation: 23 free"
+     "check_availability 2026-12-29 consultation: 19 free"
     ],
     [
      "agent",
-     "I found some free consultation times on Wednesday, 23 December at 09:00, 09:15, 09:30, 09:45, 10:00, and 11:00. Which time would you prefer?"
+     "I can see that there are free consultation slots on Tuesday 29 December at 09:00, 09:15, 09:30, 09:45, 10:00, and 12:00. Which time would you prefer?"
     ],
     [
      "caller",
@@ -358,7 +358,7 @@
     ],
     [
      "agent",
-     "I'd be happy to book that time for you. Could I please have your full name and phone number?"
+     "I have checked the availability for Tuesday 29 December at 09:00, but I need your full name and phone number to book the appointment. Could you please provide those details?"
     ],
     [
      "caller",
@@ -370,27 +370,27 @@
     ],
     [
      "caller",
-     "My number is 07-700-900-330."
+     "My number is 07700 900 330."
     ],
     [
      "tool",
-     "booked consultation 2026-12-23 09:00 for Sam Patel"
-    ],
-    [
-     "tool",
-     "handoff refused (Booking completed successfully. No further action needed from system.)"
+     "booked consultation 2026-12-29 09:00 for Sam Patel"
     ],
     [
      "agent",
-     "I have successfully booked your consultation on Wednesday, 23 December at 09:00 for Sam Patel. Is there anything else I can assist you with?"
+     "Your consultation has been booked for Tuesday 29 December at 09:00. Is there anything else I can help you with?"
     ],
     [
      "caller",
      "That's right, thanks."
     ],
     [
+     "tool",
+     "handoff refused (caller is done and thanked)"
+    ],
+    [
      "agent",
-     "You're welcome! I have already confirmed your consultation on Wednesday, 23 December at 09:00 for Sam Patel. If you need any further assistance, feel free to ask. Have a great day!"
+     "You're welcome, Sam Patel. Have a great day! Goodbye."
     ]
    ]
   },
@@ -403,38 +403,38 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    4319,
-    2150
+    4279,
+    2619
    ],
    "lines": [
     {
-     "end": 1797418407.4685755,
-     "heard_ms": 4319
+     "end": 1797569640.1898408,
+     "heard_ms": 4279
     },
     {
-     "end": 1797418421.2090511,
-     "heard_ms": 2150
+     "end": 1797569653.918997,
+     "heard_ms": 2619
     }
    ],
-   "room": "call-faq-parking-508191",
+   "room": "call-faq-parking-4212f7",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 387,
-     "tts_ttfb_ms": 659
+     "llm_ttft_ms": 468,
+     "tts_ttfb_ms": 863
     },
     {
-     "latency_ms": 3903,
-     "eou_ms": 1023,
-     "llm_ttft_ms": 552,
-     "tts_ttfb_ms": 871
+     "latency_ms": 3865,
+     "eou_ms": 1049,
+     "llm_ttft_ms": 249,
+     "tts_ttfb_ms": 945
     },
     {
-     "latency_ms": 1629,
-     "eou_ms": 987,
-     "llm_ttft_ms": 286,
-     "tts_ttfb_ms": 678
+     "latency_ms": 2047,
+     "eou_ms": 957,
+     "llm_ttft_ms": 293,
+     "tts_ttfb_ms": 1090
     }
    ],
    "turns": [
@@ -448,7 +448,7 @@
     ],
     [
      "tool",
-     "handoff refused, answered from facts (caller asked a simple factual question about parking that is covered in facts but not requiring booking logic; however, since it's a direct question and not a complaint or request for staff intervention, I can answer directly from facts without transfer if allowed. Re-evaluating: The instruction says \"Never transfer... to end a call\" and \"Answer questions about prices, insurance, parking, hours and cancellations yourself from the facts.\" So I should answer directly.)"
+     "handoff refused, answered from facts (caller asked about parking which is a fact not covered in the booking flow but requires direct answer; however, facts include parking info so I can answer directly without transfer. Re-evaluating: The instruction says \"Never say whether the clinic is open or a time is free without calling check_availability first\" for availability questions, but parking is listed in facts. I should answer from facts directly.)"
     ],
     [
      "agent",
@@ -473,38 +473,38 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    3411,
-    2279
+    3981,
+    3950
    ],
    "lines": [
     {
-     "end": 1797418442.388451,
-     "heard_ms": 3411
+     "end": 1797569676.458563,
+     "heard_ms": 3981
     },
     {
-     "end": 1797418451.9291832,
-     "heard_ms": 2279
+     "end": 1797569688.4089916,
+     "heard_ms": 3950
     }
    ],
-   "room": "call-faq-price-e0a560",
+   "room": "call-faq-price-a82ae5",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 365,
-     "tts_ttfb_ms": 649
+     "llm_ttft_ms": 425,
+     "tts_ttfb_ms": 982
     },
     {
-     "latency_ms": 2977,
-     "eou_ms": 894,
-     "llm_ttft_ms": 118,
-     "tts_ttfb_ms": 850
+     "latency_ms": 3585,
+     "eou_ms": 995,
+     "llm_ttft_ms": 247,
+     "tts_ttfb_ms": 1122
     },
     {
-     "latency_ms": 1760,
-     "eou_ms": 881,
-     "llm_ttft_ms": 82,
-     "tts_ttfb_ms": 648
+     "latency_ms": 3448,
+     "eou_ms": 944,
+     "llm_ttft_ms": 248,
+     "tts_ttfb_ms": 949
     }
    ],
    "turns": [
@@ -518,23 +518,23 @@
     ],
     [
      "tool",
-     "handoff refused, answered from facts (Caller asked about price, which is handled by facts but requires no booking or transfer logic per strict rules. However, since the instruction says 'never transfer after a booking' and this isn't one, I should answer from facts directly instead of transferring unless it's a complaint or person request. Re-reading: 'Never say whether the clinic is open... without calling check_availability first' applies to availability. For prices, I have the fact. So I will answer directly.)"
+     "handoff refused, answered from facts (Caller asked about price, which is handled by facts but requires human interaction per instructions for non-booking queries if not covered directly in simple fact delivery context. However, since the fact exists and I can answer directly without transfer rules violation on prices unless specified otherwise, I will answer directly first. Re-evaluating: The instruction says \"Never transfer after a booking\" and \"Answer questions about prices... yourself from the facts.\" So I should answer directly.)"
     ],
     [
      "agent",
-     "A check-up costs forty-five pounds."
+     "A check-up costs forty-five pounds. Would you like to book an appointment?"
     ],
     [
      "caller",
-     "Okay, thank you, bye."
+     "Okay, thank you. Bye"
     ],
     [
      "tool",
-     "handoff refused (None)"
+     "handoff refused (None - caller just ended the call after a price inquiry. No booking was made, no person requested, and no complaint raised. The instruction says to transfer only when asking for a person, complaining, or asking something facts do not cover. Price was covered by facts. However, since the user said \"bye\", I should simply say goodbye. But wait - the instruction also says \"When the caller is done, say goodbye.\" So no transfer needed here. I will just say goodbye.)"
     ],
     [
      "agent",
-     "You're welcome. Have a good day!"
+     "You're welcome. Have a nice day."
     ]
    ]
   },
@@ -547,38 +547,38 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    4430,
-    2910
+    4261,
+    3330
    ],
    "lines": [
     {
-     "end": 1797418474.5988605,
-     "heard_ms": 4430
+     "end": 1797569713.309498,
+     "heard_ms": 4261
     },
     {
-     "end": 1797418488.1280942,
-     "heard_ms": 2910
+     "end": 1797569726.6393273,
+     "heard_ms": 3330
     }
    ],
-   "room": "call-faq-insurance-372254",
+   "room": "call-faq-insurance-812f71",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 356,
-     "tts_ttfb_ms": 810
+     "llm_ttft_ms": 410,
+     "tts_ttfb_ms": 998
     },
     {
-     "latency_ms": 3931,
-     "eou_ms": 999,
-     "llm_ttft_ms": 126,
-     "tts_ttfb_ms": 754
+     "latency_ms": 3765,
+     "eou_ms": 1017,
+     "llm_ttft_ms": 242,
+     "tts_ttfb_ms": 625
     },
     {
-     "latency_ms": 2473,
-     "eou_ms": 917,
-     "llm_ttft_ms": 96,
-     "tts_ttfb_ms": 1053
+     "latency_ms": 2865,
+     "eou_ms": 1082,
+     "llm_ttft_ms": 206,
+     "tts_ttfb_ms": 720
     }
    ],
    "turns": [
@@ -592,7 +592,7 @@
     ],
     [
      "tool",
-     "handoff refused, answered from facts (Caller asked about insurance plans, which is a factual question that should be answered directly from facts without booking or transfer logic complications. However, since the instruction says to answer such questions myself from facts, I will do so now instead of transferring. Re-evaluating: The instruction explicitly says \"Never transfer after a booking or to end a call\" and \"Answer questions about prices, insurance, parking, hours and cancellations yourself from the facts.\" So I should answer this directly.)"
+     "handoff refused, answered from facts (Caller asked about insurance plans, which is covered by facts but requires direct answer without booking flow. However, since the instruction says to answer questions about insurance from facts directly, I should not transfer yet. Wait - re-reading: \"Answer questions about prices, insurance, parking, hours and cancellations yourself from the facts.\" So I will answer directly.)"
     ],
     [
      "agent",
@@ -600,15 +600,15 @@
     ],
     [
      "caller",
-     "perfect thank you"
+     "Perfect, thank you."
     ],
     [
      "tool",
-     "handoff refused (caller is done with the call)"
+     "handoff refused (caller ended the call after asking about insurance. No booking was made. This might be a false positive for transfer, but since the conversation is closed and no action was taken, I will not transfer. Instead, I should just say goodbye.)"
     ],
     [
      "agent",
-     "You're welcome! Is there anything else I can help you with today?"
+     "You're welcome. Is there anything else I can help you with today?"
     ]
    ]
   },
@@ -621,33 +621,33 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    5560
+    5360
    ],
    "lines": [
     {
-     "end": 1797418514.8486733,
-     "heard_ms": 5560
+     "end": 1797569753.719136,
+     "heard_ms": 5360
     }
    ],
-   "room": "call-handoff-bill-e40557",
+   "room": "call-handoff-bill-14d0a6",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 394,
-     "tts_ttfb_ms": 558
+     "llm_ttft_ms": 450,
+     "tts_ttfb_ms": 614
     },
     {
-     "latency_ms": 5150,
-     "eou_ms": 1074,
-     "llm_ttft_ms": 103,
-     "tts_ttfb_ms": 871
+     "latency_ms": 4893,
+     "eou_ms": 1193,
+     "llm_ttft_ms": 270,
+     "tts_ttfb_ms": 630
     }
    ],
    "turns": [
     [
      "agent",
-     "Thank you for calling Northside Dental. How can I help you?"
+     "Thank you for calling Northside Dental. How can I assist you today?"
     ],
     [
      "caller",
@@ -672,33 +672,33 @@
    "sentiment": null,
    "summary": null,
    "heard_latency_ms": [
-    5329
+    5660
    ],
    "lines": [
     {
-     "end": 1797418541.0196571,
-     "heard_ms": 5329
+     "end": 1797569779.2191768,
+     "heard_ms": 5660
     }
    ],
-   "room": "call-handoff-person-802de5",
+   "room": "call-handoff-person-04e7c8",
    "agent_turn_parts_ms": [
     {
      "latency_ms": null,
      "eou_ms": null,
-     "llm_ttft_ms": 266,
-     "tts_ttfb_ms": 701
+     "llm_ttft_ms": 425,
+     "tts_ttfb_ms": 604
     },
     {
-     "latency_ms": 4727,
-     "eou_ms": 1052,
-     "llm_ttft_ms": 135,
-     "tts_ttfb_ms": 890
+     "latency_ms": 5085,
+     "eou_ms": 1014,
+     "llm_ttft_ms": 622,
+     "tts_ttfb_ms": 775
     }
    ],
    "turns": [
     [
      "agent",
-     "Thank you for calling Northside Dental. How can I assist you today?"
+     "Thank you for calling Northside Dental. How can I help you?"
     ],
     [
      "caller",

@@ -1,3 +1,6 @@
 01-calls.png: "Calls with outcome, sentiment and reply time"
 02-call-detail.png: "Transcript, tool calls, guard refusals, per-turn latency"
 03-bookings.png: "Bookings and outbound reminder calls"
+04-call-sim.png: "8 simulated calls over real audio from a cold start: 3 booked, 3 answered, 2 handed over; p50 4.5 s to the first agent sound"
+05-latency-breakdown.png: "Where the caller's wait goes (medians): VAD 404 ms, STT and turn 587 ms, LLM and TTS 3,214 ms, audio out 115 ms"
+06-tests.png: "19 tests: agent on the real LLM, guards, slot rules, CalDAV against Radicale"

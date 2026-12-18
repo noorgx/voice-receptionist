@@ -367,7 +367,30 @@ async def entry(ctx: JobContext) -> None:
     await session.start(room=ctx.room, agent=agent)
 
 
+def warm_local_models(timeout: float = 180) -> None:
+    """Load the local LLM, TTS and STT before the first call. A cold qwen3.5 load took 27 to 44 s after a
+    restart, longer than the agent waits, so the first caller after a restart heard nothing."""
+    if os.environ.get("PROVIDERS") == "cloud":
+        return
+    with httpx.Client(timeout=timeout) as h:
+        h.post(
+            f"{config.LLM_URL}/chat/completions",
+            json={"model": config.LLM_MODEL, "messages": [{"role": "user", "content": "hi"}], "max_tokens": 1},
+        ).raise_for_status()
+        audio = h.post(
+            f"{config.TTS_URL}/audio/speech",
+            json={"model": config.TTS_MODEL, "voice": config.TTS_VOICE, "input": "Hello.", "response_format": "wav"},
+        )
+        audio.raise_for_status()
+        h.post(
+            f"{config.STT_URL}/audio/transcriptions",
+            data={"model": config.STT_MODEL},
+            files={"file": ("warm.wav", audio.content, "audio/wav")},
+        ).raise_for_status()
+
+
 def main() -> None:
+    warm_local_models()
     # The worker CLI reads LiveKit settings from the environment; fill in the local defaults.
     os.environ.setdefault("LIVEKIT_URL", config.LIVEKIT_URL)
     os.environ.setdefault("LIVEKIT_API_KEY", config.LIVEKIT_API_KEY)

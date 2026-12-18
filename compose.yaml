@@ -28,6 +28,8 @@ services:
   ollama:
     image: ollama/ollama:latest
     ports: ["11440:11434"]
+    # Keep the model in GPU memory: by default Ollama unloads it after 5 idle minutes, and the next caller waits 27 to 44 s.
+    environment: { OLLAMA_KEEP_ALIVE: "-1" }
     volumes: ["${OLLAMA_MODELS:-ollama}:/root/.ollama"]
     deploy:
       resources:
