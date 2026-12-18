@@ -19,7 +19,7 @@ services:
     image: ghcr.io/speaches-ai/speaches:latest-cuda
     ports: ["8060:8000"]
     environment: { WHISPER__TTL: "-1", STT_MODEL_TTL: "-1", TTS_MODEL_TTL: "-1" }
-    volumes: ["hf:/home/ubuntu/.cache/huggingface/hub"]
+    volumes: ["${HF_MODELS:-hf}:/home/ubuntu/.cache/huggingface/hub"]
     deploy:
       resources:
         reservations:
@@ -28,7 +28,7 @@ services:
   ollama:
     image: ollama/ollama:latest
     ports: ["11440:11434"]
-    volumes: ["ollama:/root/.ollama"]
+    volumes: ["${OLLAMA_MODELS:-ollama}:/root/.ollama"]
     deploy:
       resources:
         reservations:
